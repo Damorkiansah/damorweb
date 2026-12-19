@@ -13,11 +13,11 @@
 <meta property="og:title" content="Damor Kiansah Siregar | IT Support & Web App Builder">
 <meta property="og:description" content="Menangani operasional IT di kantor dan membangun aplikasi web yang dipakai bisnis.">
 <meta property="og:image" content="https://damorweb.com/assets/damor-square.jpg?v=2">
-<meta name="theme-color" content="#142D4E">
+<meta name="theme-color" content="#F5EFE6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23142D4E'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23F09B49'%3EDK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&family=Silkscreen&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,206 +34,182 @@
   ]
 }
 </script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
 <style>
-/*
-  Arah desain: "label aset IT".
-  Warna: navy #142D4E (merek), navy gelap #0E2240, oranye sinyal #F09B49 (merek),
-         abu kertas dingin #EEF1F5, putih label #FFFFFF, garis #D3DAE3.
-  Huruf: Archivo saja; lebar (wdth) dibedakan antara judul dan teks.
-  Satu momen gerak: label di hero tercetak keluar dari slot printer.
-*/
 :root{
-  --navy:#142D4E; --navy-deep:#0E2240; --navy-2:#1D3B63;
-  --paper:#EEF1F5; --white:#FFFFFF; --line:#D3DAE3;
-  --orange:#F09B49; --orange-ink:#9A4F14;
-  --text:#2A3A52; --muted:#56637A; --on-dark:#C5CEDB; --on-dark-2:#93A1B6;
-  --ok:#2F8A57;
-  --wrap:1140px;
+  --bg:#F5EFE6; --card:#FFFFFF; --ink:#2A2925; --text:#47443D; --muted:#7A756B; --line:#E6DED1;
+  --navy:#142D4E; --orange:#F09B49; --orange-ink:#A5541A; --sun:#F6C453; --green:#5DA35A;
+  --wrap:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;font-stretch:100%;font-size:17px;color:var(--text);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:'Urbanist',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:18px;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-h1,h2,h3,h4{color:var(--navy);font-stretch:116%;font-weight:750;line-height:1.1;letter-spacing:-.015em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{color:var(--ink);line-height:1.05;letter-spacing:-.02em}
 p{max-width:62ch}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
-::selection{background:var(--orange);color:var(--navy-deep)}
-
-/* Tombol */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;font-weight:650;font-size:16px;font-stretch:108%;border:0;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
-.btn-primary{background:var(--orange);color:var(--navy-deep)}
-.btn-primary:hover{background:#F6AE67}
-.btn-ghost{color:var(--white);border:1.5px solid rgba(255,255,255,.35)}
-.btn-ghost:hover{border-color:var(--white)}
-.btn-sm{padding:9px 16px;font-size:14.5px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+::selection{background:var(--orange);color:var(--ink)}
 
 /* NAV */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background-color .25s}
-.nav.scrolled,.nav.open{background:rgba(14,34,64,.96)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--white);font-size:19px;font-weight:750;font-stretch:120%;letter-spacing:-.01em}
-.logo img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--orange)}
-.nav-links{display:flex;gap:28px;list-style:none}
-.nav-links a{color:var(--on-dark);font-size:15px;font-weight:500;transition:color .2s}
-.nav-links a:hover{color:var(--white)}
-.menu-btn{display:none;background:none;border:0;color:var(--white);cursor:pointer;padding:6px}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background-color .25s,box-shadow .25s}
+.nav.scrolled,.nav.open{background:rgba(245,239,230,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--ink)}
+.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.nav-links{display:flex;gap:6px;list-style:none}
+.nav-links a{display:block;padding:8px 14px;border-radius:999px;font-weight:600;font-size:16px;color:var(--text);transition:background-color .2s}
+.nav-links a:hover{background:rgba(42,41,37,.07)}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px}
 
-/* HERO */
-.hero{background:var(--navy);color:var(--on-dark);padding:140px 0 104px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-.hero h1{color:var(--white);font-size:clamp(36px,4.3vw,60px);font-stretch:114%;font-weight:780;line-height:1.02;letter-spacing:-.025em}
-.hero .lead{margin-top:26px;font-size:19px;line-height:1.6;color:var(--on-dark)}
-.hero .lead strong{color:var(--white);font-weight:650}
-.hero-cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+/* HERO 3D */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+.hero-text{position:relative;z-index:3;max-width:var(--wrap);margin:0 auto;padding:0 28px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.hero-text>*{pointer-events:auto}
+.hero h1{font-size:clamp(56px,7.4vw,112px);font-weight:900;line-height:.95;max-width:7ch}
+.badge{display:inline-block;margin-top:22px;align-self:flex-start;background:var(--navy);color:#F5EFE6;font-family:'Silkscreen',monospace;font-size:clamp(15px,1.5vw,20px);padding:8px 16px 10px;border-radius:6px;transform:rotate(-3deg);box-shadow:4px 5px 0 rgba(20,45,78,.18)}
+.hero .lead{margin-top:30px;font-size:19px;max-width:34ch;color:var(--text)}
+.hint{margin-top:26px;display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--muted)}
+.hint i{width:22px;height:34px;border:2px solid var(--muted);border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--muted);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{50%{transform:translateY(8px);opacity:.3}}
+#scene{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s ease}
+#scene.ready{opacity:1}
+#scene.hover{cursor:pointer}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:7px 12px;border-radius:8px;transform:translate(-50%,-140%);opacity:0;transition:opacity .15s;white-space:nowrap}
+.tip.on{opacity:1}
+.loader{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:var(--bg);transition:opacity .6s ease,visibility .6s}
+.loader.done{opacity:0;visibility:hidden}
+.loader div{width:56px;height:56px;border-radius:14px;background:var(--navy);display:grid;place-items:center;color:var(--orange);font-weight:900;font-size:22px;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+.fallback{display:none}
+.no-webgl .fallback{display:block;position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(36vw,420px);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(42,41,37,.5)}
+.no-webgl #scene,.no-webgl .loader{display:none}
 
-/* Label aset: elemen yang paling diingat */
-.printer{position:relative;max-width:460px;justify-self:end;width:100%}
-.slot{position:relative;z-index:2;height:16px;border-radius:8px;background:var(--navy-deep);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.08)}
-.clip{overflow:hidden;margin:-8px -24px -48px;padding:8px 24px 48px}
-.asset{background:var(--white);color:var(--navy);border-radius:6px;padding:20px 22px 18px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);animation:print 1.5s cubic-bezier(.25,.8,.25,1) .35s both}
-@keyframes print{from{transform:translateY(-102%)}}
-.asset-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:2px solid var(--navy)}
-.asset-head b{font-size:18px;font-stretch:122%;font-weight:800;letter-spacing:-.01em}
-.asset-head span{font-size:13px;color:var(--muted)}
-.asset-body{display:grid;grid-template-columns:112px 1fr;gap:18px;padding:16px 0}
-.asset-body img{width:112px;height:132px;object-fit:cover;object-position:50% 20%;border-radius:3px;filter:grayscale(.15) contrast(1.05)}
-.fields{display:grid;gap:7px;align-content:start}
-.fields div{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:14px;line-height:1.35}
-.fields dt{color:var(--muted);min-width:72px}
-.fields dd{font-weight:600}
-.asset-counts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.asset-counts div{padding:10px 0 10px 12px;border-left:1px solid var(--line);font-size:12.5px;line-height:1.3;color:var(--muted)}
-.asset-counts div:first-child{border-left:0;padding-left:0}
-.asset-counts b{display:block;font-size:22px;font-stretch:115%;font-weight:750;color:var(--navy)}
-.asset-status{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:600;color:var(--ok)}
-.asset-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
-.barcode{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:14px}
-.barcode svg{height:44px;width:100%;max-width:240px}
-.barcode span{white-space:nowrap;font-size:13px;font-weight:600;font-stretch:80%;letter-spacing:.06em;color:var(--navy)}
-
-/* SECTION umum */
-.sec{padding:112px 0}
-.sec-tight{padding-top:0}
-.sec-head{margin-bottom:52px}
-.sec-head h2{font-size:clamp(30px,3.6vw,44px);max-width:20ch}
+/* SECTIONS */
+.sec{padding:110px 0}
+.sec-head{margin-bottom:48px}
+.sec-head h2{font-size:clamp(36px,4.4vw,58px);font-weight:900;max-width:18ch}
 .sec-head p{margin-top:16px;color:var(--muted)}
+.sticker{display:inline-block;font-family:'Silkscreen',monospace;font-size:14px;padding:4px 10px 6px;border-radius:5px;margin-bottom:16px;transform:rotate(-2deg)}
+.s-orange{background:var(--orange);color:var(--ink)}
+.s-navy{background:var(--navy);color:#F5EFE6}
+.s-sun{background:var(--sun);color:var(--ink)}
+.s-green{background:var(--green);color:#fff}
 
 /* TENTANG */
-.about{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:start}
-.about .sec-head{margin:0;position:sticky;top:110px}
-.duties{list-style:none;border-top:2px solid var(--navy)}
-.duties li{padding:26px 0;border-bottom:1px solid var(--line)}
-.duties h3{font-size:21px;margin-bottom:8px}
-.duties p{color:var(--muted);font-size:16px}
-.duties small{display:block;margin-top:10px;font-size:14px;color:var(--orange-ink);font-weight:600}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.portrait{border-radius:32px;overflow:hidden;background:#D9D2C6;transform:rotate(-2deg);box-shadow:0 30px 60px -30px rgba(42,41,37,.45)}
+.portrait img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 20%}
+.about h2{font-size:clamp(34px,3.8vw,50px);font-weight:900}
+.about>div>p{margin-top:18px}
+.duties{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.duty{background:var(--card);border-radius:20px;padding:20px}
+.duty b{display:block;color:var(--ink);font-size:18px;font-weight:800;margin-bottom:6px}
+.duty span{font-size:15px;color:var(--muted);line-height:1.5;display:block}
 
 /* OPS HUB */
-.hub{background:var(--navy);color:var(--on-dark);border-radius:18px;padding:64px}
-.hub-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.hub{background:var(--navy);color:#C9D2DF;border-radius:36px;padding:64px}
+.hub-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
 .hub-grid>*{min-width:0}
-.note{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--orange);font-weight:600;margin-bottom:16px}
-.hub h2{color:var(--white);font-size:clamp(28px,3vw,38px);font-stretch:108%;margin-bottom:18px}
-.flow{display:grid;gap:18px;margin-top:30px}
-.flow div{padding-left:16px;border-left:3px solid var(--orange)}
-.flow b{display:block;color:var(--white);font-size:16px;font-weight:650}
-.flow span{font-size:15px;color:var(--on-dark-2)}
-
-.mock{background:var(--navy-deep);border:1px solid rgba(255,255,255,.1);border-radius:12px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.hub h2{color:#fff;font-size:clamp(32px,3.6vw,48px);font-weight:900;margin-bottom:18px}
+.flow{display:grid;gap:12px;margin-top:28px}
+.flow div{background:rgba(255,255,255,.06);border-radius:16px;padding:14px 18px}
+.flow b{display:block;color:#fff;font-size:17px}
+.flow span{font-size:15px;color:#A9B5C6}
+.mock{background:#0E2240;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .mock-top{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
-.mock-top i{width:10px;height:10px;border-radius:50%;background:#2A3F5E}
-.mock-top i:first-child{background:var(--orange)}
-.mock-url{margin-left:12px;font-size:11.5px;color:#7D8AA0;background:rgba(255,255,255,.05);padding:4px 10px;border-radius:5px}
-.mock-body{display:grid;grid-template-columns:150px 1fr;min-height:340px}
+.mock-top i{width:11px;height:11px;border-radius:50%;background:#2A3F5E}
+.mock-top i:first-child{background:#F26B5B}.mock-top i:nth-child(2){background:var(--sun)}.mock-top i:nth-child(3){background:var(--green)}
+.mock-url{margin-left:10px;font-size:12px;color:#7D8AA0;background:rgba(255,255,255,.05);padding:4px 10px;border-radius:6px}
+.mock-body{display:grid;grid-template-columns:150px 1fr;min-height:330px}
 .mock-side{border-right:1px solid rgba(255,255,255,.07);padding:14px 10px;display:grid;gap:3px;align-content:start}
-.mock-side div{font-size:12px;padding:7px 10px;border-radius:6px;color:#8E9AAE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mock-side div.on{background:rgba(240,155,73,.16);color:var(--orange);font-weight:600}
+.mock-side div{font-size:12.5px;padding:7px 10px;border-radius:8px;color:#8E9AAE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-side div.on{background:rgba(240,155,73,.18);color:var(--orange);font-weight:700}
 .mock-main{padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px;min-width:0}
-.kpi small{font-size:11px;color:#8E9AAE;display:block}
-.kpi b{color:var(--white);font-size:19px;white-space:nowrap}
-.kpi em{font-style:normal;font-size:10.5px;white-space:nowrap;color:var(--orange);margin-left:4px}
-.chart{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 12px 8px}
-.chart small{font-size:11px;color:#8E9AAE}
+.kpi{background:rgba(255,255,255,.05);border-radius:12px;padding:12px;min-width:0}
+.kpi small{font-size:11.5px;color:#8E9AAE;display:block}
+.kpi b{color:#fff;font-size:20px;white-space:nowrap}
+.kpi em{font-style:normal;font-size:11px;white-space:nowrap;color:var(--orange);margin-left:4px}
+.chart{background:rgba(255,255,255,.05);border-radius:12px;padding:12px 12px 8px}
+.chart small{font-size:11.5px;color:#8E9AAE}
 .bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:10px}
-.bars span{flex:1;border-radius:2px 2px 0 0;background:var(--orange)}
+.bars span{flex:1;border-radius:4px 4px 0 0;background:var(--orange)}
 .bars span:nth-child(even){background:rgba(255,255,255,.5)}
 .rows{display:grid;gap:6px}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,.03);color:#D4DAE3}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);color:#D4DAE3}
 .row span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:8px}
-.st{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:4px;white-space:nowrap}
-.st.g{background:rgba(110,200,140,.15);color:#8FD6A6}.st.y{background:rgba(240,155,73,.18);color:var(--orange)}.st.b{background:rgba(255,255,255,.12);color:var(--white)}
-
-.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin-top:56px;border-top:1px solid rgba(255,255,255,.14)}
-.mod{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.mod b{color:var(--white);font-size:15px;font-weight:650;display:block;margin-bottom:3px}
-.mod span{font-size:13.5px;line-height:1.45;display:block;color:var(--on-dark-2)}
+.st{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.st.g{background:rgba(110,200,140,.15);color:#8FD6A6}.st.y{background:rgba(240,155,73,.18);color:var(--orange)}.st.b{background:rgba(255,255,255,.12);color:#fff}
+.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+.mod{background:rgba(255,255,255,.05);border-radius:16px;padding:16px}
+.mod b{color:#fff;font-size:16px;display:block;margin-bottom:2px}
+.mod span{font-size:14px;line-height:1.45;display:block;color:#A9B5C6}
 
 /* PRODUK */
-.prod-main{display:grid;grid-template-columns:1fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.prod-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
-.prod{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.visual{position:relative;display:grid;place-items:center;overflow:hidden;min-height:200px}
-.prod-main .visual{min-height:100%}
-.body{padding:30px;display:flex;flex-direction:column;flex:1}
-.prod-main .body{padding:44px}
-.body h3{font-size:30px;font-stretch:122%}
-.prod-main .body h3{font-size:40px}
-.type{font-size:15px;font-weight:600;color:var(--orange-ink);margin:4px 0 14px}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prod{display:flex;flex-direction:column;background:var(--card);border-radius:28px;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.prod:hover{transform:translateY(-6px) rotate(-.6deg)}
+.visual{height:210px;display:grid;place-items:center;overflow:hidden}
+.body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+.body h3{font-size:32px;font-weight:900}
+.type{font-size:16px;font-weight:700;color:var(--orange-ink);margin:4px 0 12px}
 .body p{font-size:16px;color:var(--muted)}
-.feat{list-style:none;margin:20px 0 26px;display:grid;gap:9px}
-.feat li{font-size:15px;display:flex;gap:10px;align-items:flex-start}
-.feat li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;background:var(--orange)}
-.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
-.foot small{font-size:14px;color:var(--muted)}
-.demo{font-weight:650;font-size:15px;color:var(--navy);border-bottom:2px solid var(--orange);padding-bottom:1px}
-.demo:hover{color:var(--orange-ink)}
-
+.feat{list-style:none;margin:18px 0 24px;display:grid;gap:8px}
+.feat li{font-size:15.5px;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.feat li::before{content:"";flex:none;width:9px;height:9px;margin-top:7px;border-radius:3px;background:var(--orange)}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.foot small{font-size:14px;color:var(--muted);font-weight:600}
+.demo{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:12px;transition:background-color .2s}
+.demo:hover{background:var(--navy)}
 .v-quikas{background:var(--navy)}
-.v-quikas img{width:60%;max-width:300px;background:var(--white);padding:18px 24px;border-radius:10px}
-.v-rental{background:var(--navy-2)}
+.v-quikas img{width:62%;background:#fff;padding:16px 22px;border-radius:16px}
+.v-rental{background:#E7DCCB}
 .v-tek{background:var(--orange)}
-.brand-plate{display:flex;align-items:center;gap:14px;background:var(--white);padding:14px 22px 14px 14px;border-radius:10px}
+.brand-plate{display:flex;align-items:center;gap:14px;background:#fff;padding:14px 22px 14px 14px;border-radius:16px}
 .brand-plate img{width:52px;height:52px}
 .st-word{font-size:28px;font-weight:800;letter-spacing:-.03em;color:#0B1222;line-height:1}
 .st-word span{color:#2563EB;font-weight:500}
-.mini{background:var(--white);border-radius:8px;padding:12px 14px;width:72%;font-size:12px;color:var(--navy)}
-.mini b{font-size:13.5px}
-.mini .ln{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line);color:#4E5B70}
+.mini{background:#fff;border-radius:14px;padding:12px 14px;width:74%;font-size:12.5px;color:var(--ink);box-shadow:0 18px 30px -18px rgba(42,41,37,.5)}
+.mini b{font-size:14px}
+.mini .ln{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
 .mini .ln:last-child{border:0}
-.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:var(--navy);color:var(--white)}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--green);color:#fff}
 
 /* PROYEK LAIN */
-.projects{list-style:none;border-top:2px solid var(--navy)}
-.projects li{display:grid;grid-template-columns:.8fr 1.6fr .7fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.projects h3{font-size:18px;font-stretch:112%}
-.projects p{font-size:15.5px;color:var(--muted)}
-.projects small{font-size:14px;color:var(--orange-ink);font-weight:600;text-align:right}
+.other-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.other{background:var(--card);border-radius:22px;padding:22px}
+.other h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.other p{font-size:15px;color:var(--muted);line-height:1.5}
+.other small{display:block;margin-top:14px;font-size:14px;font-weight:700;color:var(--orange-ink)}
 
 /* PROSES */
-.process{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
-.steps li{counter-increment:s;padding-top:18px;border-top:2px solid var(--navy)}
-.steps li::before{content:counter(s);display:block;font-size:44px;font-stretch:125%;font-weight:800;line-height:1;color:var(--orange);margin-bottom:16px}
-.steps h3{font-size:19px;margin-bottom:8px}
-.steps p{font-size:15.5px;color:var(--muted)}
-.stack{margin-top:56px;font-size:16px;color:var(--muted)}
-.stack b{color:var(--navy);font-weight:650}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border-radius:22px;padding:24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--sun);color:var(--ink);font-weight:900;font-size:20px;margin-bottom:16px}
+.steps h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.steps p{font-size:15.5px;color:var(--muted);line-height:1.5}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.stack span{background:var(--card);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;color:var(--ink)}
 
 /* KONTAK */
-.contact{background:var(--navy);border-radius:18px;padding:64px;color:var(--on-dark);display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.contact h2{color:var(--white);font-size:clamp(30px,3.6vw,44px)}
-.contact p{margin-top:16px}
+.contact{background:var(--orange);border-radius:36px;padding:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;color:var(--ink)}
+.contact h2{font-size:clamp(34px,4vw,54px);font-weight:900}
+.contact p{margin-top:16px;color:#3D2C1C}
 .c-links{display:grid;gap:10px}
-.c-link{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--white);transition:border-color .2s,background-color .2s}
-.c-link:hover{border-color:var(--orange);background:rgba(255,255,255,.1)}
-.c-link .ic{width:40px;height:40px;border-radius:8px;background:var(--orange);color:var(--navy-deep);display:grid;place-items:center;flex:none}
-.c-link small{display:block;font-size:13px;color:var(--on-dark-2)}
-.c-link b{font-size:15.5px;font-weight:600;word-break:break-all}
-
-footer{padding:40px 0;font-size:14px;color:var(--muted)}
+.c-link{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:#fff;color:var(--ink);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.c-link:hover{transform:translateX(6px)}
+.c-link .ic{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+.c-link small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.c-link b{font-size:16px;word-break:break-all}
+footer{padding:40px 0 48px;font-size:15px;color:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -242,31 +218,27 @@ footer{padding:40px 0;font-size:14px;color:var(--muted)}
 
 /* RESPONSIF */
 @media (max-width:1000px){
-  .hero .wrap,.hub-grid,.contact,.about,.prod-main{grid-template-columns:1fr}
-  .printer{justify-self:start}
-  .about .sec-head{position:static}
-  .prod-main .visual{min-height:220px}
-  .modules{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:1fr 1fr}
+  .about,.hub-grid,.contact{grid-template-columns:1fr}
+  .portrait{max-width:380px}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .modules,.other-grid,.steps{grid-template-columns:1fr 1fr}
 }
-@media (max-width:720px){
+@media (max-width:760px){
+  body{font-size:17px}
   .sec{padding:80px 0}
-  .sec-tight{padding-top:0}
-  .nav-links,.nav .btn{display:none}
+  .nav-links{display:none}
   .menu-btn{display:block}
-  .nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:rgba(14,34,64,.98);padding:8px 24px 24px;gap:0}
-  .nav.open .nav-links a{display:block;padding:12px 0;font-size:17px}
-  .hero{padding:112px 0 80px}
-  .hero .lead{font-size:17.5px}
-  .asset-body{grid-template-columns:88px 1fr;gap:14px}
-  .asset-body img{width:88px;height:108px}
-  .fields div{grid-template-columns:1fr;gap:0}
-  .hub,.contact{padding:36px 22px;border-radius:14px}
-  .prod-main .body,.body{padding:26px}
-  .prod-main .body h3{font-size:32px}
-  .prod-pair,.modules,.steps{grid-template-columns:1fr}
-  .projects li{grid-template-columns:1fr;gap:6px}
-  .projects small{text-align:left}
+  .nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--bg);padding:8px 20px 20px;box-shadow:0 10px 20px -10px rgba(42,41,37,.2)}
+  .nav.open .nav-links a{font-size:18px;padding:12px 10px}
+  .hero{min-height:auto}
+  .hero-text{min-height:auto;padding-top:108px;justify-content:flex-start}
+  .hero .lead{font-size:17px}
+  .hint{display:none}
+  #scene{position:relative;height:62vh;min-height:380px}
+  .loader{top:auto;height:62vh;min-height:380px;bottom:0}
+  .no-webgl .fallback{position:static;transform:none;width:auto;margin:32px 28px 0}
+  .duties,.prod-grid,.modules,.other-grid,.steps{grid-template-columns:1fr}
+  .hub,.contact{padding:36px 22px;border-radius:26px}
   .mock-body{grid-template-columns:1fr}
   .mock-side{display:none}
   .mock-main{padding:12px}
@@ -281,103 +253,64 @@ footer{padding:40px 0;font-size:14px;color:var(--muted)}
 
 <nav class="nav" id="nav">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="Damor Kiansah Siregar, kembali ke atas"><img src="assets/damor-square.jpg?v=2" alt="" width="32" height="32">damorweb</a>
+    <a href="#top" class="logo" aria-label="Damor Kiansah Siregar, kembali ke atas"><img src="assets/damor-square.jpg?v=2" alt="" width="34" height="34">damorweb</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#tentang">Tentang</a></li>
-      <li><a href="#opshub">Operational IT Hub</a></li>
+      <li><a href="#opshub">Ops Hub</a></li>
       <li><a href="#produk">Produk</a></li>
       <li><a href="#proyek">Proyek lain</a></li>
       <li><a href="#kontak">Kontak</a></li>
     </ul>
-    <a href="#kontak" class="btn btn-primary btn-sm">Hubungi saya</a>
     <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <h1>Mengurus IT kantor setiap hari, membangun aplikasinya di luar jam kerja.</h1>
-      <p class="lead">Halo, saya <strong>Damor Kiansah Siregar</strong>. Sehari-hari saya bekerja sebagai IT Support: mengurus administrasi pengadaan IT, vendor, dan aset IT. Di luar itu, saya membangun aplikasi web bersama AI Claude, dan beberapa di antaranya sudah saya jual.</p>
-      <div class="hero-cta">
-        <a href="#produk" class="btn btn-primary">Lihat produk saya</a>
-        <a href="https://www.linkedin.com/in/damor-kiansah-siregar-711379204/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-      </div>
-    </div>
-
-    <div class="printer">
-      <div class="slot" aria-hidden="true"></div>
-      <div class="clip">
-        <article class="asset" aria-label="Ringkasan profil">
-          <div class="asset-head"><b>damorweb</b><span>No. aset DKS-001</span></div>
-          <div class="asset-body">
-            <img src="assets/damor.jpg?v=2" alt="Foto Damor Kiansah Siregar" width="720" height="900" fetchpriority="high">
-            <dl class="fields">
-              <div><dt>Nama</dt><dd>Damor Kiansah Siregar</dd></div>
-              <div><dt>Peran</dt><dd>IT Support, IT Procurement, Web App Builder</dd></div>
-              <div><dt>Mengurus</dt><dd>Helpdesk, PO &amp; invoice, vendor, aset IT</dd></div>
-            </dl>
-          </div>
-          <div class="asset-counts">
-            <div><b>3</b>aplikasi dijual</div>
-            <div><b>14</b>modul Ops Hub</div>
-            <div><b>5+</b>aplikasi internal</div>
-          </div>
-          <div class="asset-status">Terbuka untuk proyek aplikasi web</div>
-          <div class="barcode" aria-hidden="true">
-            <svg id="barcode" viewBox="0 0 240 44" preserveAspectRatio="none"></svg>
-            <span>DKS-001</span>
-          </div>
-        </article>
-      </div>
-    </div>
+  <div class="hero-text">
+    <h1>Damor Kiansah</h1>
+    <span class="badge">IT Support / Web App Builder</span>
+    <p class="lead">Sehari-hari mengurus IT kantor: helpdesk, pengadaan, vendor, dan aset IT. Di luar jam kerja, saya membangun aplikasi web bersama AI Claude.</p>
+    <span class="hint"><i></i>Klik benda di meja saya, atau scroll</span>
   </div>
+  <canvas id="scene" aria-label="Ilustrasi 3D meja kerja IT Damor. Monitor menuju produk, server menuju Ops Hub, papan menuju tentang saya, telepon menuju kontak." role="img"></canvas>
+  <div class="tip" id="tip"></div>
+  <div class="loader" id="loader" aria-hidden="true"><div>DK</div></div>
+  <img class="fallback" src="assets/damor.jpg?v=2" alt="Foto Damor Kiansah Siregar" width="720" height="900">
 </header>
 
 <main>
 <section class="sec" id="tentang">
   <div class="wrap about">
-    <div class="sec-head">
+    <figure class="portrait"><img src="assets/damor.jpg?v=2" alt="Foto Damor Kiansah Siregar" width="720" height="900" loading="lazy"></figure>
+    <div>
+      <span class="sticker s-sun">Tentang saya</span>
       <h2>Saya membuat aplikasi untuk masalah yang saya temui sendiri di pekerjaan IT.</h2>
       <p>Hampir semua aplikasi saya berawal dari pekerjaan sehari-hari: tiket yang tercecer di Excel, PO yang sulit dilacak, invoice vendor yang menumpuk. Saya paham alurnya karena saya sendiri yang menjalankannya.</p>
+      <div class="duties">
+        <div class="duty"><b>IT Support</b><span>Incident, service request, jaringan, server, backup, dan CCTV.</span></div>
+        <div class="duty"><b>Pengadaan IT</b><span>Dari permintaan dan penawaran vendor sampai PO dan pembayaran invoice.</span></div>
+        <div class="duty"><b>Vendor &amp; aset</b><span>SLA dan penalti vendor, serta pendataan laptop dan perangkat jaringan.</span></div>
+      </div>
     </div>
-    <ul class="duties">
-      <li>
-        <h3>IT Support</h3>
-        <p>Menangani incident dan service request pengguna, memantau jaringan, server, backup, serta CCTV supaya operasional kantor tetap berjalan.</p>
-        <small>Helpdesk, network, server, backup</small>
-      </li>
-      <li>
-        <h3>Administrasi pengadaan IT</h3>
-        <p>Mengurus proses pengadaan barang dan jasa IT dari permintaan, penawaran vendor, Purchase Order, sampai pembayaran invoice.</p>
-        <small>Purchase Order, invoice, CAPEX/OPEX</small>
-      </li>
-      <li>
-        <h3>Vendor dan aset IT</h3>
-        <p>Mengelola hubungan dengan vendor, memantau SLA dan penalti, serta mendata aset IT: laptop, perangkat jaringan, dan komponen pengganti.</p>
-        <small>SLA vendor, inventaris aset, audit</small>
-      </li>
-    </ul>
   </div>
 </section>
 
-<section class="sec sec-tight" id="opshub">
+<section class="sec" id="opshub" style="padding-top:0">
   <div class="wrap">
     <div class="hub">
       <div class="hub-grid">
         <div>
-          <span class="note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Aplikasi internal kantor</span>
+          <span class="sticker s-orange">Aplikasi internal kantor</span>
           <h2>Operational IT Hub: semua pekerjaan IT dalam satu aplikasi.</h2>
           <p>Sebelumnya, daily activity, pengadaan, monitoring server, dan invoice dicatat di Excel dan email yang berbeda-beda. Saya menyatukan semuanya ke satu aplikasi web, dengan satu login dan data vendor yang sama.</p>
           <div class="flow">
-            <div><b>Daily activity dan tiket</b><span>Incident, service request, dan task lengkap dengan SLA, eskalasi vendor, dan catat cepat.</span></div>
+            <div><b>Daily activity dan tiket</b><span>Incident, service request, dan task lengkap dengan SLA dan eskalasi vendor.</span></div>
             <div><b>Pengadaan sampai invoice</b><span>Dari permintaan barang, PO dicetak, sampai pembayaran invoice tercatat.</span></div>
-            <div><b>Monitoring dan laporan bulanan</b><span>Jaringan, server, backup, dan biaya IT otomatis jadi laporan bergaya slide yang siap dikirim.</span></div>
+            <div><b>Monitoring dan laporan bulanan</b><span>Jaringan, server, backup, dan biaya IT otomatis jadi laporan slide.</span></div>
           </div>
         </div>
-
         <div class="mock" aria-hidden="true">
           <div class="mock-top"><i></i><i></i><i></i><span class="mock-url">ops-hub / it / dashboard</span></div>
           <div class="mock-body">
@@ -402,7 +335,6 @@ footer{padding:40px 0;font-size:14px;color:var(--muted)}
           </div>
         </div>
       </div>
-
       <div class="modules">
         <div class="mod"><b>Daily Activity</b><span>Tiket, SLA, template, duplikat cepat</span></div>
         <div class="mod"><b>Pengadaan Barang</b><span>Permintaan, penawaran, persetujuan</span></div>
@@ -417,30 +349,29 @@ footer{padding:40px 0;font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section class="sec" id="produk">
+<section class="sec" id="produk" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head">
+      <span class="sticker s-navy">Produk</span>
       <h2>Aplikasi yang bisa Anda pakai untuk bisnis Anda.</h2>
       <p>Tiga aplikasi ini saya jual dan bisa disesuaikan dengan kebutuhan usaha Anda. Hubungi saya untuk demo atau penawaran harga.</p>
     </div>
-
-    <article class="prod-main">
-      <div class="visual v-quikas"><img src="assets/quikas-logo.png?v=2" alt="Logo Quikas" loading="lazy"></div>
-      <div class="body">
-        <h3>Quikas</h3>
-        <div class="type">Aplikasi kasir (POS) berbasis SaaS</div>
-        <p>Satu platform kasir untuk banyak bisnis: kafe, restoran, toko ritel, dan usaha multi-outlet. Data setiap bisnis terpisah satu sama lain.</p>
-        <ul class="feat">
-          <li>Kasir dengan pembayaran tunai, QRIS, dan debit</li>
-          <li>Stok per outlet dan peringatan stok menipis</li>
-          <li>Menu QR, promo, dan laporan yang bisa diekspor ke Excel</li>
-          <li>Langganan otomatis via Midtrans</li>
-        </ul>
-        <div class="foot"><small>Laravel, React</small><a class="demo" href="mailto:damorkiansah@gmail.com?subject=Demo%20Quikas">Minta demo Quikas</a></div>
-      </div>
-    </article>
-
-    <div class="prod-pair">
+    <div class="prod-grid">
+      <article class="prod">
+        <div class="visual v-quikas"><img src="assets/quikas-logo.png?v=2" alt="Logo Quikas" loading="lazy"></div>
+        <div class="body">
+          <h3>Quikas</h3>
+          <div class="type">Aplikasi kasir (POS) berbasis SaaS</div>
+          <p>Satu platform kasir untuk kafe, restoran, toko ritel, dan usaha multi-outlet. Data setiap bisnis terpisah satu sama lain.</p>
+          <ul class="feat">
+            <li>Kasir dengan pembayaran tunai, QRIS, dan debit</li>
+            <li>Stok per outlet dan peringatan stok menipis</li>
+            <li>Menu QR, promo, dan laporan ke Excel</li>
+            <li>Langganan otomatis via Midtrans</li>
+          </ul>
+          <div class="foot"><small>Laravel, React</small><a class="demo" href="mailto:damorkiansah@gmail.com?subject=Demo%20Quikas">Minta demo</a></div>
+        </div>
+      </article>
       <article class="prod">
         <div class="visual v-rental">
           <div class="mini" aria-hidden="true">
@@ -453,16 +384,15 @@ footer{padding:40px 0;font-size:14px;color:var(--muted)}
         <div class="body">
           <h3>Rental Mobil</h3>
           <div class="type">Aplikasi manajemen rental mobil</div>
-          <p>Mengelola armada, booking, dan pembayaran sewa dalam satu tempat, sehingga pemilik rental tahu unit mana yang tersedia dan mana yang sedang jalan.</p>
+          <p>Mengelola armada, booking, dan pembayaran sewa dalam satu tempat, sehingga pemilik rental tahu unit mana yang tersedia.</p>
           <ul class="feat">
             <li>Data armada dan ketersediaan unit</li>
             <li>Booking dan jadwal sewa pelanggan</li>
-            <li>Pencatatan pembayaran dan laporan pendapatan</li>
+            <li>Pembayaran dan laporan pendapatan</li>
           </ul>
-          <div class="foot"><small>Web app</small><a class="demo" href="mailto:damorkiansah@gmail.com?subject=Demo%20Aplikasi%20Rental%20Mobil">Minta demo Rental Mobil</a></div>
+          <div class="foot"><small>Web app</small><a class="demo" href="mailto:damorkiansah@gmail.com?subject=Demo%20Aplikasi%20Rental%20Mobil">Minta demo</a></div>
         </div>
       </article>
-
       <article class="prod">
         <div class="visual v-tek">
           <div class="brand-plate">
@@ -475,55 +405,55 @@ footer{padding:40px 0;font-size:14px;color:var(--muted)}
           <div class="type">Teknisi IT dan elektronik, datang ke rumahmu</div>
           <p>Aplikasi untuk mencari jasa teknisi IT dan elektronik yang datang langsung ke rumah pelanggan.</p>
           <ul class="feat">
-            <li>Cari jasa: install ulang Windows, servis HP, TV, AC, kulkas, dan lainnya</li>
-            <li>Pilih teknisi yang tersedia dan atur jadwal kedatangan</li>
-            <li>Teknisi datang dan menyelesaikan pekerjaan di tempat</li>
+            <li>Install ulang Windows, servis HP, TV, AC, kulkas, dan lainnya</li>
+            <li>Pilih teknisi dan atur jadwal kedatangan</li>
+            <li>Pekerjaan diselesaikan di tempat</li>
           </ul>
-          <div class="foot"><small>Web app</small><a class="demo" href="mailto:damorkiansah@gmail.com?subject=Demo%20SiTeknisi">Minta demo SiTeknisi</a></div>
+          <div class="foot"><small>Web app</small><a class="demo" href="mailto:damorkiansah@gmail.com?subject=Demo%20SiTeknisi">Minta demo</a></div>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="sec sec-tight" id="proyek">
+<section class="sec" id="proyek" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
+      <span class="sticker s-green">Proyek lain</span>
       <h2>Aplikasi internal dan proyek pendukung.</h2>
-      <p>Alat-alat kecil yang membantu pekerjaan IT dan tim lain di kantor jadi lebih cepat.</p>
     </div>
-    <ul class="projects">
-      <li><h3>Invoice Intelligence</h3><p>Upload invoice PDF atau foto, data diekstrak otomatis dengan AI, lalu diklasifikasikan CAPEX/OPEX dengan dukungan multi-mata uang.</p><small>Laravel 12, AI</small></li>
-      <li><h3>IT Asset Inventory Scanner</h3><p>Pendataan dan audit laptop pengguna: data karyawan, foto label aset, impor dan ekspor Excel.</p><small>PHP 8.2, MySQL, Bootstrap</small></li>
-      <li><h3>Trial Validation System</h3><p>Alur pengajuan, revisi, dan persetujuan validasi trial dengan hak akses per peran.</p><small>PHP, MySQL</small></li>
-      <li><h3>Sonarae Website</h3><p>Landing page dengan halaman admin untuk mengedit konten, mengatur urutan section, dan upload gambar.</p><small>React, Express, Docker</small></li>
-    </ul>
+    <div class="other-grid">
+      <div class="other"><h3>Invoice Intelligence</h3><p>Upload invoice PDF atau foto, data diekstrak dengan AI, lalu diklasifikasikan CAPEX/OPEX dengan dukungan multi-mata uang.</p><small>Laravel 12, AI</small></div>
+      <div class="other"><h3>IT Asset Inventory Scanner</h3><p>Pendataan dan audit laptop pengguna: data karyawan, foto label aset, impor dan ekspor Excel.</p><small>PHP 8.2, MySQL, Bootstrap</small></div>
+      <div class="other"><h3>Trial Validation System</h3><p>Alur pengajuan, revisi, dan persetujuan validasi trial dengan hak akses per peran.</p><small>PHP, MySQL</small></div>
+      <div class="other"><h3>Sonarae Website</h3><p>Landing page dengan halaman admin untuk mengedit konten, mengatur urutan section, dan upload gambar.</p><small>React, Express, Docker</small></div>
+    </div>
   </div>
 </section>
 
-<section class="sec process">
+<section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
+      <span class="sticker s-sun">Cara saya bekerja</span>
       <h2>Dari masalah nyata sampai aplikasi yang dipakai.</h2>
       <p>Saya menggunakan AI Claude sebagai partner coding, sehingga aplikasi bisa jadi lebih cepat tanpa mengorbankan kualitas.</p>
     </div>
     <ol class="steps">
-      <li><h3>Pahami alurnya</h3><p>Mulai dari proses yang berjalan sekarang, misalnya file Excel, form kertas, atau chat WhatsApp.</p></li>
+      <li><h3>Pahami alurnya</h3><p>Mulai dari proses yang berjalan sekarang: file Excel, form kertas, atau chat WhatsApp.</p></li>
       <li><h3>Rancang bersama AI</h3><p>Menyusun struktur data, menu, dan alur kerja dengan bantuan Claude.</p></li>
       <li><h3>Bangun dan uji</h3><p>Dikembangkan bertahap per modul dan langsung diuji dengan data asli.</p></li>
-      <li><h3>Deploy dan rawat</h3><p>Dipasang di hosting atau server kantor, lalu terus diperbaiki dari masukan pengguna.</p></li>
+      <li><h3>Deploy dan rawat</h3><p>Dipasang di hosting atau server kantor, lalu diperbaiki dari masukan pengguna.</p></li>
     </ol>
-    <p class="stack">Alat yang saya pakai: <b>Laravel, PHP, React, Inertia.js, Tailwind CSS, MySQL, Docker, Node.js,</b> dan <b>Claude AI</b>.</p>
+    <div class="stack"><span>Laravel</span><span>PHP</span><span>React</span><span>Inertia.js</span><span>Tailwind CSS</span><span>MySQL</span><span>Docker</span><span>Node.js</span><span>Claude AI</span></div>
   </div>
 </section>
 
-<section class="sec" id="kontak">
+<section class="sec" id="kontak" style="padding-top:0">
   <div class="wrap">
     <div class="contact">
       <div>
         <h2>Punya kebutuhan aplikasi untuk bisnis Anda?</h2>
         <p>Butuh aplikasi kasir, sistem rental, order servis, atau aplikasi internal untuk tim IT? Ceritakan kebutuhan Anda, saya akan membalas secepatnya.</p>
-        <div class="hero-cta"><a href="mailto:damorkiansah@gmail.com" class="btn btn-primary">Kirim email</a></div>
       </div>
       <div class="c-links">
         <a class="c-link" href="mailto:damorkiansah@gmail.com">
@@ -549,40 +479,381 @@ footer{padding:40px 0;font-size:14px;color:var(--muted)}
 </footer>
 
 <script>
-  // latar nav saat di-scroll
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
-
-  // menu mobile
   const btn = document.getElementById('menuBtn');
-  btn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open'); btn.setAttribute('aria-expanded', false);
-  }));
-
-  // barcode dekoratif di label aset, dibentuk dari teks "DKS-001 damorweb"
-  (function () {
-    const svg = document.getElementById('barcode');
-    const src = 'DKS-001 damorweb';
-    let x = 0, out = '';
-    for (const ch of src) {
-      const c = ch.charCodeAt(0);
-      for (let k = 0; k < 3; k++) {
-        const w = 1 + ((c >> k) & 1) + ((c >> (k + 3)) & 1);
-        const gap = 1 + ((c >> (k + 1)) & 1);
-        out += `<rect x="${x}" y="0" width="${w}" height="44" fill="#142D4E"/>`;
-        x += w + gap;
-      }
-    }
-    svg.setAttribute('viewBox', `0 0 ${x} 44`);
-    svg.innerHTML = out;
-  })();
-
+  btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
   document.getElementById('yr').textContent = new Date().getFullYear();
+  // jika modul 3D gagal dimuat (CDN diblokir dsb.), tampilkan foto sebagai gantinya
+  window.__sceneTimeout = setTimeout(() => { if (!window.__sceneOk) document.documentElement.classList.add('no-webgl'); }, 9000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const canvas = document.getElementById('scene');
+const loader = document.getElementById('loader');
+const tip = document.getElementById('tip');
+const hero = document.querySelector('.hero');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (e) {
+  document.documentElement.classList.add('no-webgl');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+
+/* ---------- Cahaya ---------- */
+scene.add(new THREE.HemisphereLight(0xFFF8EE, 0xC9B9A2, 1.7));
+const sun = new THREE.DirectionalLight(0xFFFFFF, 2.2);
+sun.position.set(5, 9, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 40 });
+sun.target.position.set(0, 1, 0); scene.add(sun.target);
+sun.shadow.radius = 6;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+/* ---------- Helper ---------- */
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0, ...o });
+const M = {
+  white: mat(0xFBF8F3), wood: mat(0xD9A46A), dark: mat(0x2F3440), darker: mat(0x22262F),
+  navy: mat(0x142D4E), orange: mat(0xF09B49), orange2: mat(0xF6B66F), sun: mat(0xF6C453),
+  cork: mat(0xB58B67), skin: mat(0xF2C9A5), hair: mat(0x3A2A20), shirt: mat(0x142D4E),
+  pants: mat(0x2B2F38), shoe: mat(0xF5F1EA), green: mat(0x6BBF59), green2: mat(0x4E9E45),
+  pot: mat(0xE9E1D4), grey: mat(0xB9B3AA), metal: mat(0x9EA3AB, { metalness: .4, roughness: .4 }),
+  noteY: mat(0xFCE38A), noteB: mat(0xBFD7F2), noteP: mat(0xF6B5B0), mug: mat(0xF26B5B)
+};
+function box(w, h, d, m, r = 0.04, seg = 3) {
+  const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2, h / 2, d / 2)), m);
+  mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
+}
+function cyl(rt, rb, h, m, seg = 24) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m);
+  mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
+}
+function sph(r, m, seg = 32) {
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, seg, seg), m);
+  mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
+}
+function cap(r, l, m) {
+  const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 8, 16), m);
+  mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
+}
+const at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+
+/* objek yang bisa diklik */
+const clickable = [];
+function link(group, target, label) { group.userData = { target, label }; clickable.push(group); return group; }
+
+/* ---------- Ruangan ---------- */
+const room = new THREE.Group(); scene.add(room);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.16 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; room.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.ShadowMaterial({ opacity: 0.1 }));
+wall.position.set(0, 10, -1.55); wall.receiveShadow = true; room.add(wall);
+
+// karpet berlapis (oranye merek)
+[[5.2, 3.6, M.orange], [4.4, 2.9, M.orange2], [3.5, 2.1, M.sun]].forEach(([w, d, m], i) =>
+  room.add(at(box(w, 0.04, d, m, 0.02), 0.1, 0.02 + i * 0.012, 0.65)));
+
+/* ---------- Meja ---------- */
+const desk = new THREE.Group(); room.add(desk);
+desk.add(at(box(3.6, 0.12, 1.45, M.white, 0.06), 0, 1.5, -0.6));
+[[-1.65, -1.2], [1.65, -1.2], [-1.65, 0], [1.65, 0]].forEach(([x, z]) => desk.add(at(cyl(0.05, 0.05, 1.44, M.wood), x, 0.72, z)));
+
+/* ---------- Monitor kiri: dashboard Ops Hub ---------- */
+const dashTex = canvasTex(512, 300, (c, w, h) => {
+  c.fillStyle = '#0E2240'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#172E52'; c.fillRect(0, 0, 96, h);
+  for (let i = 0; i < 7; i++) { c.fillStyle = i === 0 ? '#F09B49' : '#3A5378'; rr(c, 14, 20 + i * 34, 68, 14, 5); }
+  ['248', '96%', '99.8'].forEach((v, i) => {
+    c.fillStyle = '#1B3559'; rr(c, 112 + i * 132, 18, 120, 70, 10);
+    c.fillStyle = '#7D8AA0'; rr(c, 124 + i * 132, 30, 60, 8, 4);
+    c.fillStyle = '#FFFFFF'; c.font = 'bold 30px sans-serif'; c.fillText(v, 124 + i * 132, 76);
+  });
+  c.fillStyle = '#1B3559'; rr(c, 112, 102, 384, 120, 10);
+  [40, 62, 48, 80, 55, 70, 92, 66, 74, 58, 85, 60, 77].forEach((v, i) => { c.fillStyle = i % 2 ? '#C9D2DF' : '#F09B49'; rr(c, 126 + i * 28, 210 - v, 18, v, 4); });
+  ['#8FD6A6', '#F09B49', '#FFFFFF'].forEach((col, i) => {
+    c.fillStyle = '#1B3559'; rr(c, 112, 234 + i * 22, 384, 16, 6);
+    c.fillStyle = col; rr(c, 440, 238 + i * 22, 44, 8, 4);
+  });
+});
+/* ---------- Monitor kanan: kode yang bergulir ---------- */
+const codeTex = canvasTex(512, 600, (c, w, h) => {
+  c.fillStyle = '#1E2230'; c.fillRect(0, 0, w, h);
+  const cols = ['#F09B49', '#8FD6A6', '#BFD7F2', '#F6C453', '#F6B5B0', '#C9D2DF'];
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let y = 16; y < h - 10; y += 20) {
+    let x = 24 + Math.floor(rnd() * 4) * 22;
+    const n = 1 + Math.floor(rnd() * 4);
+    for (let k = 0; k < n; k++) {
+      const len = 30 + rnd() * 110; c.fillStyle = cols[Math.floor(rnd() * cols.length)];
+      rr(c, x, y, len, 9, 4); x += len + 12; if (x > w - 60) break;
+    }
+  }
+});
+codeTex.wrapS = codeTex.wrapT = THREE.RepeatWrapping; codeTex.repeat.set(1, 0.5);
+
+function monitor(tex, x, rotY) {
+  const g = new THREE.Group();
+  g.add(at(box(1.3, 0.82, 0.07, M.dark, 0.05), 0, 0.62, 0));
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.72), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  scr.position.set(0, 0.62, 0.037); g.add(scr);
+  g.add(at(cyl(0.04, 0.04, 0.32, M.grey), 0, 0.17, -0.05));
+  g.add(at(box(0.42, 0.04, 0.26, M.grey, 0.02), 0, 0.02, -0.05));
+  g.position.set(x, 1.56, -0.95); g.rotation.y = rotY;
+  return g;
+}
+const monitors = new THREE.Group();
+monitors.add(monitor(dashTex, -0.7, 0.22), monitor(codeTex, 0.68, -0.18));
+link(monitors, '#produk', 'Lihat produk saya'); desk.add(monitors);
+
+// keyboard, mouse, mug, laptop berlabel aset
+desk.add(at(box(0.9, 0.04, 0.28, M.white, 0.02), 0, 1.58, -0.3));
+for (let r = 0; r < 3; r++) for (let k = 0; k < 10; k++) desk.add(at(box(0.065, 0.02, 0.06, M.grey, 0.01, 1), -0.36 + k * 0.08, 1.605, -0.39 + r * 0.08));
+desk.add(at(box(0.12, 0.04, 0.18, M.white, 0.04), 0.62, 1.58, -0.28));
+const mug = new THREE.Group();
+mug.add(at(cyl(0.09, 0.08, 0.2, M.mug), 0, 0.1, 0));
+const handle = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.018, 8, 16), M.mug); handle.position.set(0.1, 0.1, 0); handle.castShadow = true; mug.add(handle);
+mug.position.set(-1.4, 1.56, -0.6); desk.add(mug);
+
+const laptop = new THREE.Group();
+laptop.add(at(box(0.7, 0.035, 0.48, M.grey, 0.02), 0, 0.02, 0));
+const lid = new THREE.Group(); lid.position.set(0, 0.035, -0.23);
+lid.add(at(box(0.7, 0.46, 0.03, M.grey, 0.02), 0, 0.23, 0));
+const tag = canvasTex(128, 48, (c, w, h) => {
+  c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#142D4E'; c.font = 'bold 15px sans-serif'; c.fillText('DKS-001', 8, 18);
+  for (let i = 0, x = 8; x < 120; i++) { const bw = 1 + (i * 7 % 3); c.fillRect(x, 26, bw, 16); x += bw + 2; }
+});
+const tagMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.075), new THREE.MeshBasicMaterial({ map: tag }));
+tagMesh.position.set(0, 0.3, -0.017); tagMesh.rotation.y = Math.PI; lid.add(tagMesh);
+lid.rotation.x = -0.35; laptop.add(lid);
+laptop.position.set(1.35, 1.56, -0.2); laptop.rotation.y = -0.5; desk.add(laptop);
+
+// telepon meja (kontak)
+const phone = new THREE.Group();
+phone.add(at(box(0.36, 0.1, 0.3, M.navy, 0.04), 0, 0.05, 0));
+phone.add(at(box(0.4, 0.07, 0.11, M.orange, 0.035), 0, 0.14, -0.04));
+for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) phone.add(at(box(0.05, 0.02, 0.04, M.white, 0.01, 1), -0.07 + k * 0.07, 0.105, 0.03 + r * 0.045));
+phone.position.set(-0.95, 1.56, -0.22); phone.rotation.y = 0.35;
+link(phone, '#kontak', 'Hubungi saya'); desk.add(phone);
+
+// router dengan lampu berkedip
+const router = new THREE.Group();
+router.add(at(box(0.42, 0.08, 0.26, M.white, 0.03), 0, 0.04, 0));
+[-0.14, 0.14].forEach(x => { const a = at(cyl(0.012, 0.012, 0.3, M.white), x, 0.2, -0.1); a.rotation.z = x * 0.8; router.add(a); });
+const leds = [];
+for (let i = 0; i < 4; i++) {
+  const l = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), new THREE.MeshBasicMaterial({ color: 0x5DD36F }));
+  l.position.set(-0.1 + i * 0.065, 0.05, 0.131); router.add(l); leds.push(l);
+}
+router.position.set(-1.45, 1.56, -1.1); desk.add(router);
+
+/* ---------- Server rack (Ops Hub) ---------- */
+const rack = new THREE.Group();
+rack.add(at(box(0.85, 2.1, 0.8, M.darker, 0.06), 0, 1.05, 0));
+const rackLeds = [];
+for (let u = 0; u < 6; u++) {
+  rack.add(at(box(0.74, 0.22, 0.04, M.dark, 0.02), 0, 0.35 + u * 0.29, 0.4));
+  for (let k = 0; k < 3; k++) {
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), new THREE.MeshBasicMaterial({ color: k === 0 ? 0xF09B49 : 0x5DD36F }));
+    l.position.set(0.22 + k * 0.05, 0.35 + u * 0.29, 0.425); rack.add(l); rackLeds.push(l);
+  }
+  rack.add(at(box(0.3, 0.03, 0.01, M.grey, 0.01, 1), -0.18, 0.35 + u * 0.29, 0.425));
+}
+rack.position.set(2.65, 0, -0.85); rack.rotation.y = -0.25;
+link(rack, '#opshub', 'Operational IT Hub'); room.add(rack);
+
+/* ---------- Papan tiket di dinding (tentang) ---------- */
+const board = new THREE.Group();
+board.add(at(box(1.8, 1.05, 0.06, M.wood, 0.05), 0, 0, 0));
+board.add(at(box(1.66, 0.91, 0.04, M.cork, 0.03), 0, 0, 0.02));
+function note(m, x, y, rot, text) {
+  const t = canvasTex(160, 160, (c, w, h) => {
+    c.fillStyle = '#' + m.color.getHexString(); c.fillRect(0, 0, w, h);
+    c.fillStyle = '#2A2925'; c.font = 'bold 26px sans-serif'; c.fillText(text, 14, 42);
+    c.fillStyle = 'rgba(42,41,37,.35)'; for (let i = 0; i < 4; i++) rr(c, 14, 66 + i * 20, 90 + (i * 23 % 40), 7, 3);
+  });
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.38), new THREE.MeshStandardMaterial({ map: t, roughness: .9 }));
+  p.position.set(x, y, 0.045); p.rotation.z = rot; p.castShadow = true; board.add(p);
+  const pin = sph(0.035, M.mug, 12); pin.position.set(x, y + 0.13, 0.07); board.add(pin);
+}
+note(M.noteY, -0.52, 0.1, 0.08, 'Tiket #248');
+note(M.noteB, 0.02, -0.05, -0.06, 'PO-118');
+note(M.noteP, 0.52, 0.12, 0.05, 'SLA 96%');
+board.position.set(0.1, 3.25, -1.5);
+link(board, '#tentang', 'Tentang saya'); room.add(board);
+
+/* ---------- Rak dinding dengan buku & tanaman ---------- */
+const shelf = new THREE.Group();
+shelf.add(at(box(1.1, 0.06, 0.32, M.wood, 0.02), 0, 0, 0));
+[[0.09, 0.42, M.navy], [0.08, 0.38, M.orange], [0.1, 0.44, M.grey], [0.07, 0.34, M.sun]].forEach(([w, h, m], i) => shelf.add(at(box(w, h, 0.26, m, 0.015), -0.42 + i * 0.11, h / 2 + 0.03, 0)));
+shelf.add(at(cyl(0.1, 0.08, 0.16, M.white), 0.28, 0.11, 0));
+shelf.add(at(sph(0.11, M.green), 0.28, 0.27, 0));
+shelf.position.set(-2.15, 2.75, -1.35); room.add(shelf);
+
+/* ---------- Tanaman lantai ---------- */
+const plant = new THREE.Group();
+plant.add(at(cyl(0.3, 0.24, 0.55, M.pot), 0, 0.275, 0));
+const leaves = [];
+for (let i = 0; i < 7; i++) {
+  const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), i % 2 ? M.green : M.green2);
+  leaf.scale.set(0.45, 1.5, 0.18); leaf.castShadow = true;
+  const a = (i / 7) * Math.PI * 2;
+  leaf.position.set(Math.cos(a) * 0.14, 0.85, Math.sin(a) * 0.14);
+  leaf.rotation.set(Math.sin(a) * 0.5, -a, Math.cos(a) * 0.5);
+  leaf.userData.rz = leaf.rotation.z;
+  plant.add(leaf); leaves.push(leaf);
+}
+plant.position.set(-2.55, 0, 0.75); room.add(plant);
+
+/* ---------- Kursi ---------- */
+const chair = new THREE.Group();
+chair.add(at(box(0.75, 0.1, 0.7, M.white, 0.05), 0, 0.95, 0));
+const back = at(box(0.75, 0.75, 0.08, M.white, 0.05), 0, 1.38, 0.33); back.rotation.x = -0.12; chair.add(back);
+chair.add(at(cyl(0.04, 0.04, 0.8, M.metal), 0, 0.5, 0));
+for (let i = 0; i < 5; i++) {
+  const a = (i / 5) * Math.PI * 2;
+  const leg = at(box(0.42, 0.04, 0.06, M.metal, 0.02), Math.cos(a) * 0.2, 0.1, Math.sin(a) * 0.2);
+  leg.rotation.y = -a; chair.add(leg);
+  chair.add(at(sph(0.045, M.dark, 10), Math.cos(a) * 0.4, 0.045, Math.sin(a) * 0.4));
+}
+chair.position.set(0, 0, 0.55); room.add(chair);
+
+/* ---------- Tokoh yang sedang mengetik ---------- */
+const me = new THREE.Group();
+me.add(at(cap(0.27, 0.42, M.shirt), 0, 1.38, 0.05));
+const head = new THREE.Group(); head.position.set(0, 1.98, 0.0); me.add(head);
+head.add(sph(0.33, M.skin));
+const hair = sph(0.345, M.hair); hair.scale.set(1, 0.92, 1); hair.position.set(0, 0.06, 0.04); head.add(hair);
+const tuft = sph(0.14, M.hair); tuft.position.set(0.08, 0.3, -0.05); tuft.scale.set(1.3, 0.6, 1); head.add(tuft);
+[-1, 1].forEach(s => { const ear = sph(0.06, M.skin, 12); ear.position.set(s * 0.32, -0.02, 0); head.add(ear); });
+const arms = [];
+[-1, 1].forEach(s => {
+  const arm = new THREE.Group(); arm.position.set(s * 0.3, 1.55, 0.05);
+  const upper = cap(0.08, 0.32, M.shirt); upper.position.set(0, -0.12, -0.1); upper.rotation.x = 0.9; arm.add(upper);
+  const fore = cap(0.07, 0.3, M.skin); fore.position.set(-s * 0.05, -0.18, -0.38); fore.rotation.x = 1.45; fore.rotation.z = s * 0.25; arm.add(fore);
+  me.add(arm); arms.push(arm);
+});
+[-1, 1].forEach(s => {
+  const thigh = cap(0.11, 0.38, M.pants); thigh.position.set(s * 0.14, 1.07, -0.18); thigh.rotation.x = Math.PI / 2; me.add(thigh);
+  const shin = cap(0.1, 0.5, M.pants); shin.position.set(s * 0.15, 0.68, -0.45); me.add(shin);
+  me.add(at(box(0.18, 0.12, 0.3, M.shoe, 0.05), s * 0.15, 0.08, -0.52));
+});
+me.position.set(0, 0, 0.55); room.add(me);
+link(me, '#tentang', 'Halo, saya Damor');
+
+/* ---------- Kamera & ukuran ---------- */
+const base = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
+function layout() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  if (w < 760) {
+    camera.fov = 36; base.pos.set(8.2, 7.6, 11.5); base.target.set(0.45, 1.45, 0);
+  } else {
+    camera.fov = 26; base.pos.set(8.2, 7.2, 11);
+    // geser meja ke kanan layar supaya teks di kiri tetap lega
+    const shift = THREE.MathUtils.clamp((w / h - 1) * 2.6, 0.6, 3.4);
+    base.target.set(-shift * 0.8, 1.45, shift * 0.43);
+  }
+  camera.updateProjectionMatrix();
+}
+layout(); addEventListener('resize', layout);
+
+/* ---------- Interaksi ---------- */
+const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2(); let hovered = null;
+const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+function pick(e) {
+  const r = canvas.getBoundingClientRect();
+  ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(clickable, true)[0];
+  if (!hit) return null;
+  let o = hit.object; while (o && !o.userData.target) o = o.parent; return o;
+}
+canvas.addEventListener('pointermove', e => {
+  const r = canvas.getBoundingClientRect();
+  mouse.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+  mouse.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+  if (e.pointerType !== 'mouse') return;
+  hovered = pick(e);
+  canvas.classList.toggle('hover', !!hovered);
+  tip.classList.toggle('on', !!hovered);
+  if (hovered) {
+    const hr = hero.getBoundingClientRect();
+    tip.textContent = hovered.userData.label;
+    tip.style.left = (e.clientX - hr.left) + 'px'; tip.style.top = (e.clientY - hr.top) + 'px';
+  }
+});
+canvas.addEventListener('pointerleave', () => { hovered = null; tip.classList.remove('on'); canvas.classList.remove('hover'); mouse.tx = mouse.ty = 0; });
+canvas.addEventListener('click', e => {
+  const o = pick(e); if (!o) return;
+  document.querySelector(o.userData.target).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+});
+
+/* ---------- Animasi ---------- */
+let visible = true;
+new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(hero);
+const clock = new THREE.Clock();
+const up = new THREE.Vector3(0, 1, 0);
+let intro = reduce ? 1 : 0;
+clickable.forEach(o => { o.userData.s = 1; });
+
+function frame() {
+  requestAnimationFrame(frame);
+  if (!visible) { clock.getDelta(); return; }
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+
+  // kamera: masuk mendekat saat dibuka, lalu sedikit mengikuti mouse
+  intro = Math.min(1, intro + dt * 0.55);
+  const ease = 1 - Math.pow(1 - intro, 3);
+  mouse.x += (mouse.tx - mouse.x) * 0.06; mouse.y += (mouse.ty - mouse.y) * 0.06;
+  const p = base.pos.clone().multiplyScalar(1 + (1 - ease) * 0.35);
+  p.applyAxisAngle(up, (reduce ? 0 : mouse.x * 0.12) + (1 - ease) * 0.5);
+  p.y += reduce ? 0 : -mouse.y * 0.6;
+  camera.position.copy(p).add(base.target);
+  camera.lookAt(base.target);
+
+  if (!reduce) {
+    arms.forEach((a, i) => { a.rotation.x = Math.sin(t * 14 + i * 2.1) * 0.06; });
+    head.rotation.y = Math.sin(t * 0.6) * 0.18; head.rotation.x = Math.sin(t * 0.9) * 0.04;
+    codeTex.offset.y = (t * 0.04) % 1;
+    leds.forEach((l, i) => l.material.color.setHex(Math.sin(t * 6 + i * 1.7) > 0 ? 0x5DD36F : 0x2E6B39));
+    rackLeds.forEach((l, i) => { l.visible = Math.sin(t * (3 + (i % 5)) + i) > -0.6; });
+    leaves.forEach((lf, i) => { lf.rotation.z = lf.userData.rz + Math.sin(t * 1.2 + i) * 0.04; });
+  }
+  clickable.forEach(o => {
+    o.userData.s += ((o === hovered ? 1.05 : 1) - o.userData.s) * 0.2;
+    o.scale.setScalar(o.userData.s);
+  });
+  renderer.render(scene, camera);
+}
+
+window.__sceneOk = true; clearTimeout(window.__sceneTimeout);
+frame();
+requestAnimationFrame(() => { canvas.classList.add('ready'); loader.classList.add('done'); });
 </script>
 </body>
 </html>
